@@ -1,95 +1,52 @@
 
 class Vehicle {
-
     private int vehicleId;
     private String brand;
     private String model;
     private String vehicleType;
     private double rentalPrice;
-    private boolean isAvailable;
+    private boolean available;
 
-    Vehicle() {
-        vehicleId = 0;
-        brand = "Unknown";
-        model = "Unknown";
-        vehicleType = "Car";
-        rentalPrice = 0;
-        isAvailable = false;
-    }
-
-    Vehicle(int id, String brand, String model,
-            String type, double price, boolean available) {
-        setVehicleId(id);
-        setBrand(brand);
-        setModel(model);
-        setVehicleType(type);
-        setRentalPrice(price);
-        isAvailable = available;
+    Vehicle(int vehicleId, String brand, String model,
+            String vehicleType, double rentalPrice, boolean available) {
+        this.vehicleId = vehicleId;
+        this.brand = brand;
+        this.model = model;
+        this.vehicleType = vehicleType;
+        this.rentalPrice = rentalPrice;
+        this.available = available;
     }
 
     public int getVehicleId() {
         return vehicleId;
     }
 
-    public void setVehicleId(int id) {
-        if (id > 0)
-            vehicleId = id;
-        else
-            System.out.println("Invalid Vehicle ID");
-    }
-
     public String getBrand() {
         return brand;
-    }
-
-    public void setBrand(String brand) {
-        if (brand != null && !brand.trim().isEmpty())
-            this.brand = brand;
-        else
-            System.out.println("Invalid Brand");
     }
 
     public String getModel() {
         return model;
     }
 
-    public void setModel(String model) {
-        if (model != null && !model.trim().isEmpty())
-            this.model = model;
-        else
-            System.out.println("Invalid Model");
-    }
-
     public String getVehicleType() {
         return vehicleType;
-    }
-
-    public void setVehicleType(String type) {
-        if (type != null &&
-            (type.equalsIgnoreCase("Car") ||
-             type.equalsIgnoreCase("Bike")))
-            vehicleType = type;
-        else
-            System.out.println("Invalid Vehicle Type");
     }
 
     public double getRentalPrice() {
         return rentalPrice;
     }
 
-    public void setRentalPrice(double price) {
-        if (price > 0)
-            rentalPrice = price;
-        else
-            System.out.println("Invalid Rental Price");
+    public boolean isAvailable() {
+        return available;
     }
 
-    public boolean getAvailability() {
-        return isAvailable;
+    public void setRentalPrice(double rentalPrice) {
+        this.rentalPrice = rentalPrice;
     }
 
-    public void setAvailability(boolean available) {
-        isAvailable = available;
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
     public void displayDetails() {
@@ -98,19 +55,99 @@ class Vehicle {
         System.out.println("Model: " + model);
         System.out.println("Vehicle Type: " + vehicleType);
         System.out.println("Rental Price: " + rentalPrice);
-        System.out.println("Available: " + isAvailable);
-        System.out.println("--------------------------");
-    }
-
-    public void checkAvailability() {
-        if (isAvailable)
-            System.out.println("Vehicle is Available");
-        else
-            System.out.println("Vehicle is Not Available");
-    }
-
-    public void updateAvailability(boolean status) {
-        isAvailable = status;
+        System.out.println("Available: " + available);
     }
 }
 
+class Car extends Vehicle {
+    private int seatingCapacity;
+    private String fuelType;
+
+    Car(int id, String brand, String model, String type,
+        double price, boolean available, int seatingCapacity,
+        String fuelType) {
+
+        super(id, brand, model, type, price, available);
+        this.seatingCapacity = seatingCapacity;
+        this.fuelType = fuelType;
+    }
+
+    public void displayCarDetails() {
+        displayDetails();
+        System.out.println("Seating Capacity: " + seatingCapacity);
+        System.out.println("Fuel Type: " + fuelType);
+    }
+}
+
+class Bike extends Vehicle {
+    private int engineCapacity;
+    private String bikeType;
+
+    Bike(int id, String brand, String model, String type,
+         double price, boolean available, int engineCapacity,
+         String bikeType) {
+
+        super(id, brand, model, type, price, available);
+        this.engineCapacity = engineCapacity;
+        this.bikeType = bikeType;
+    }
+
+    public void displayBikeDetails() {
+        displayDetails();
+        System.out.println("Engine Capacity: " + engineCapacity);
+        System.out.println("Bike Type: " + bikeType);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Car c1 = new Car(101, "Toyota", "Innova",
+                "Car", 2500, true, 7, "Diesel");
+
+        Car c2 = new Car(102, "Hyundai", "i20",
+                "Car", 1800, true, 5, "Petrol");
+
+        Bike b1 = new Bike(201, "Royal Enfield", "Classic 350",
+                "Bike", 1000, true, 350, "Cruiser");
+
+        Bike b2 = new Bike(202, "Yamaha", "R15",
+                "Bike", 800, true, 155, "Sports");
+
+        System.out.println("----- CAR DETAILS -----");
+        c1.displayCarDetails();
+
+        System.out.println();
+        c2.displayCarDetails();
+
+        System.out.println("\n----- BIKE DETAILS -----");
+        b1.displayBikeDetails();
+
+        System.out.println();
+        b2.displayBikeDetails();
+
+        System.out.println("\n----- INHERITED GETTERS -----");
+        System.out.println("Car Brand: " + c1.getBrand());
+        System.out.println("Bike Model: " + b1.getModel());
+
+        c1.setRentalPrice(3000);
+        c2.setRentalPrice(2000);
+        b1.setRentalPrice(1200);
+        b2.setRentalPrice(900);
+
+        c1.setAvailable(false);
+        b1.setAvailable(false);
+
+        System.out.println("\n----- UPDATED DETAILS -----");
+        c1.displayCarDetails();
+
+        System.out.println();
+        c2.displayCarDetails();
+
+        System.out.println();
+        b1.displayBikeDetails();
+
+        System.out.println();
+        b2.displayBikeDetails();
+    }
+}
